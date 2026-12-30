@@ -23,7 +23,7 @@ VS Code and other developers know the exact shape of the data:
 url_store → variable name.
 
 : dict[str, URLRecord] → the type hint. It reads: "This is a dictionary where
- every key is a str (like "aB3x9Q"), and every value matches  URLRecord blueprint."
+ every key is a str (like "aB3x9Q"), and every value matches    . URLRecord blueprint."
 
 = { ... } → the actual dictionary value stored in memory.
 
@@ -41,6 +41,10 @@ url_store: dict[str, URLRecord] = {
 # --- Repository / Helper Functions ---
 # Keep all direct dictionary access inside these functions.
 # On Day 8, you only swap out the internals here for SQLAlchemy/asyncpg queries.
+
+"""
+Here, the parameters are passed by a caller—most commonly an API route handler (endpoint) in FastAPI
+"""
 
 def save_url(short_code: str, target_url: str, expires_at: str|None = None,) -> URLRecord:
     record: URLRecord = {
